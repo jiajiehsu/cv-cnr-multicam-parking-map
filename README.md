@@ -14,7 +14,16 @@ Split out of [cv-parking-occupancy-map](https://github.com/jiajiehsu/cv-parking-
 decision (red occupied, green free). Right: all 164 slots on one map, decided by majority vote; X marks a slot where
 the fused decision disagrees with the labels. Made by `tools/make_fused_video.py` from cached detections.*
 
-## The cameras
+## The lot and the cameras
+![2D plan with camera positions](report/fig_plan_cameras.png)
+
+*Schematic 2D plan of all 164 slots (colour = how many cameras see the slot) and the 9 cameras on the building, with
+a fan to the slots each one sees. Camera positions are approximate: they are inferred from which slots appear near
+the centre of each image (cameras 1, 2 and 9 look obliquely along the rows), not surveyed.*
+
+![coverage of each camera](report/fig_camera_coverage.png)
+
+*Coverage per camera. Camera 8 sees the most slots (54), camera 2 the fewest (9).*
 ![the nine camera views](report/fig_cameras.jpg)
 
 *The 9 views with the dataset's slot boxes and global slot ids. The same id appears in several cameras.*
@@ -57,7 +66,6 @@ slot-windows.
 *Each row is one slot id seen by 3–4 cameras in the same 30-min window: the same car (or empty space) from different
 angles. Slots 192 / 193 are hidden behind a tree in two cameras but visible in another — the case fusion is for.*
 
-![schematic map](report/fig_cnr_map.png)
 
 ## Run
 ```bash
@@ -69,6 +77,7 @@ python tools/build_cnr_map.py                       # schematic map -> configs/c
 python experiments/cnr_detect.py --det yolo11x_tile # detections for all 4,081 images, cached, resumable (~1.5 h, 8 GB GPU)
 python experiments/cnr_eval.py --det yolo11x_tile   # single camera + 5 fusion rules -> outputs/cnr/eval_*.json
 python tools/make_figures.py                        # report figures
+python tools/make_plan_figure.py                    # 2D plan with camera positions and coverage
 python tools/make_fused_video.py --day 2015-11-27   # demo video / GIF (needs ffmpeg)
 ```
 
