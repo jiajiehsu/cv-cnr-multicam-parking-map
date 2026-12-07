@@ -8,6 +8,17 @@ sunny / overcast / rainy days, per-camera slot labels).
 Split out of [cv-parking-occupancy-map](https://github.com/jiajiehsu/cv-parking-occupancy-map) (single camera →
 2D map, PKLot), which this project extends to multiple cameras.
 
+![one day, 9 cameras and the fused map](report/demo_fused.gif)
+
+*2015-11-27 (a test day), one frame per 30 min. Left: the 9 cameras, each slot box coloured by that camera's own
+decision (red occupied, green free). Right: all 164 slots on one map, decided by majority vote; X marks a slot where
+the fused decision disagrees with the labels. Made by `tools/make_fused_video.py` from cached detections.*
+
+## The cameras
+![the nine camera views](report/fig_cameras.jpg)
+
+*The 9 views with the dataset's slot boxes and global slot ids. The same id appears in several cameras.*
+
 ## Results
 Threshold chosen on **3 selection days** (2015-11-12 sunny, 11-16 overcast, 11-21 rainy) and frozen for the other
 **20 test days** (144,965 camera-slot labels, 4,081 full images).
@@ -41,6 +52,11 @@ result). Fusion itself only needs the shared slot ids, not the map geometry.
 from 3–4 cameras show the same car, and the dataset's labels for the same id agree in 98.3 % of 51,160 multi-view
 slot-windows.
 
+<img src="report/fig_same_slot.jpg" width="420">
+
+*Each row is one slot id seen by 3–4 cameras in the same 30-min window: the same car (or empty space) from different
+angles. Slots 192 / 193 are hidden behind a tree in two cameras but visible in another — the case fusion is for.*
+
 ![schematic map](report/fig_cnr_map.png)
 
 ## Run
@@ -53,6 +69,7 @@ python tools/build_cnr_map.py                       # schematic map -> configs/c
 python experiments/cnr_detect.py --det yolo11x_tile # detections for all 4,081 images, cached, resumable (~1.5 h, 8 GB GPU)
 python experiments/cnr_eval.py --det yolo11x_tile   # single camera + 5 fusion rules -> outputs/cnr/eval_*.json
 python tools/make_figures.py                        # report figures
+python tools/make_fused_video.py --day 2015-11-27   # demo video / GIF (needs ffmpeg)
 ```
 
 ## Layout
@@ -67,8 +84,9 @@ report/           figures
 ## Licences
 - Code: **AGPL-3.0** (uses Ultralytics YOLO, AGPL-3.0).
 - **CNRPark+EXT**: G. Amato, F. Carrara, F. Falchi, C. Gennaro, C. Meghini, C. Vairo, *Deep learning for decentralized
-  parking lot occupancy detection*, Expert Systems with Applications 72, 2017. ODbL v1.0. Images are not
-  redistributed here; `configs/cnr_map.json` is derived from the dataset's slot coordinates and is shared under
+  parking lot occupancy detection*, Expert Systems with Applications 72, 2017. ODbL v1.0. The figures and
+  the demo GIF in `report/` contain a few frames of the dataset (produced works, attribution as above); the dataset
+  itself is not redistributed here. `configs/cnr_map.json` is derived from the dataset's slot coordinates and is shared under
   ODbL v1.0.
 
 Built with the help of an AI coding assistant; experiments, results and decisions were reviewed by the author.
