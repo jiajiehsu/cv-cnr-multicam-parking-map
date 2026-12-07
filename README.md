@@ -1,4 +1,4 @@
-# cnr-multicam-parking-map
+# cv-cnr-multicam-parking-map
 
 **Nine cameras, one parking lot, one 2D occupancy map.**
 Every camera decides *occupied / free* for the slots it sees (YOLO11x with 2×2 tiled inference); slots seen by several
