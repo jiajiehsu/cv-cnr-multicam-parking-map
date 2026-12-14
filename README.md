@@ -29,6 +29,8 @@ the centre of each image (cameras 1, 2 and 9 look obliquely along the rows), not
 *The 9 views with the dataset's slot boxes and global slot ids. The same id appears in several cameras.*
 
 ## Results
+Slide deck: [report/CV_multicam_results.pptx](report/CV_multicam_results.pptx) (14 slides, built by `tools/make_slides.py`).
+
 Threshold chosen on **3 selection days** (2015-11-12 sunny, 11-16 overcast, 11-21 rainy) and frozen for the other
 **20 test days** (144,965 camera-slot labels, 4,081 full images).
 

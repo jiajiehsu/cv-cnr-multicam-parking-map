@@ -118,4 +118,13 @@ for n in (1, 2, 3, 4):
     sub = [i for i in ftest if len(i[1]) == n]
     if sub: R["by_n_views_majority"][n] = {"n": len(sub), "nearest": round(facc(sub, "nearest", tau), 4), "majority": round(facc(sub, "majority", tau), 4)}
 print("by number of views:", R["by_n_views_majority"])
+
+# single-camera accuracy restricted to the same multi-view slot-windows used for fusion (fair baseline)
+nview = {k: len(v) for k, v in obs.items()}
+mv_test = [r for r in test if nview[binkey(r[1]) + (r[4],)] >= 2]
+R["single_on_multi_view"] = {"all": round(acc(mv_test, tau), 4),
+                             "by_weather": {w: round(acc([r for r in mv_test if r[3] == w], tau), 4) for w in "SOR"},
+                             "by_n_views": {n: round(acc([r for r in test if nview[binkey(r[1]) + (r[4],)] == n], tau), 4) for n in (1, 2, 3, 4)}}
+R["fusion_majority_by_weather_all"] = {w: round(facc([i for i in ftest if wthr[i[0][:2]] == w], "majority", tau), 4) for w in "SOR"}
+print("single camera on multi-view slots:", R["single_on_multi_view"])
 json.dump(R, open(f"outputs/cnr/eval_{a.det}.json", "w"), indent=1)
